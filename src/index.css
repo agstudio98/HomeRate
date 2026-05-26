@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-logo: "Bodoni Moda", serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", monospace;
+  --color-black: #000;
+  --color-white: #fff;
+  --color-accent: #facc15; /* Yellow for a splash of brutalist color */
+  --shadow-brutalist: 6px 6px 0px 0px rgba(0,0,0,1);
+  --shadow-brutalist-hover: 10px 10px 0px 0px rgba(0,0,0,1);
+}
+
+@layer base {
+  body {
+    @apply bg-white text-black;
+    font-family: var(--font-mono);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Monochromatic Icons & Emojis - Ultra Brutalist */
+  .mono-icon, .mono-emoji {
+    filter: grayscale(1) contrast(1.5) brightness(0.9);
+    transition: filter 0.3s ease;
+  }
+  
+  .group:hover .mono-icon, 
+  .group:hover .mono-emoji,
+  .mono-icon:hover, 
+  .mono-emoji:hover {
+    filter: grayscale(0) contrast(1) brightness(1);
+  }
+}
+
+@layer components {
+  /* En Tailwind 4 no se deben anidar clases personalizadas en @apply */
+  .brutalist-border {
+    @apply border-3 border-black;
+  }
+  
+  .brutalist-shadow {
+    @apply shadow-[var(--shadow-brutalist)];
+  }
+  
+  .brutalist-card {
+    @apply border-3 border-black shadow-[var(--shadow-brutalist)] bg-white p-6 transition-all duration-300;
+  }
+  
+  .brutalist-card:hover {
+    @apply shadow-[var(--shadow-brutalist-hover)] -translate-x-1 -translate-y-1;
+  }
+  
+  .brutalist-button {
+    @apply border-3 border-black shadow-[var(--shadow-brutalist)] bg-accent px-6 py-3 font-black uppercase tracking-widest transition-all duration-200 cursor-pointer flex items-center gap-2;
+  }
+  
+  .brutalist-button:hover {
+    @apply shadow-none translate-x-[6px] translate-y-[6px];
+  }
+  
+  .brutalist-input {
+    @apply border-3 border-black p-4 w-full focus:outline-none focus:bg-accent/10 font-bold placeholder:font-normal;
+  }
+
+  .marquee {
+    @apply whitespace-nowrap overflow-hidden flex font-black uppercase text-2xl py-4 border-y-3 border-black bg-black text-white;
+  }
+}
